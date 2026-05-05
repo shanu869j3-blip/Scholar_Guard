@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}ScholarGuard AI | Scholarship PDF Fraud Detection{% endblock %}
+{% block content %}
+<div class="container">
+    <section class="hero-panel fade-up">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7">
+                <span class="eyebrow">AI-Powered Scholarship Fraud Detection</span>
+                <h1 class="hero-title">Detect fraudulent scholarship PDFs in seconds with NLP and machine learning.</h1>
+                <p class="hero-copy mb-0">
+                    ScholarGuard AI automatically extracts scholarship details from PDFs, analyzes authenticity using NLP,
+                    and detects fraudulent or suspicious scholarships using advanced machine learning models.
+                </p>
+                <div class="hero-actions mt-4">
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'upload_scholarship' %}" class="btn btn-accent btn-lg">Upload Scholarship PDF</a>
+                    <a href="{% url 'my_submissions' %}" class="btn btn-ghost btn-lg">View My Reports</a>
+                    {% else %}
+                    <a href="{% url 'upload_scholarship' %}" class="btn btn-accent btn-lg">Get Started</a>
+                    <a href="{% url 'login' %}" class="btn btn-ghost btn-lg">Login</a>
+                    {% endif %}
+                </div>
+                <div class="metric-grid">
+                    <div class="metric-pill">
+                        <strong>Automated Extraction</strong>
+                        <span>NLP-powered extraction of scholarship details from PDF documents.</span>
+                    </div>
+                    <div class="metric-pill">
+                        <strong>Authenticity Analysis</strong>
+                        <span>Advanced text analysis to detect fake or suspicious scholarship documents.</span>
+                    </div>
+                    <div class="metric-pill">
+                        <strong>Instant Results</strong>
+                        <span>Get fraud risk scores and recommendations within seconds.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card fade-up delay-1">
+                    <div class="section-heading mb-3">
+                        <div>
+                            <p class="section-label">Detection Pipeline</p>
+                            <h2 class="h3">How it works</h2>
+                        </div>
+                        <span class="signal-chip status-suspicious">AI-Powered</span>
+                    </div>
+                    <div class="signal-grid">
+                        <div class="signal-card">
+                            <strong>01</strong>
+                            <span>Upload scholarship PDF document</span>
+                        </div>
+                        <div class="signal-card">
+                            <strong>02</strong>
+                            <span>Extract text using PDF processing and OCR technology</span>
+                        </div>
+                        <div class="signal-card">
+                            <strong>03</strong>
+                            <span>Apply NLP to extract structured scholarship details</span>
+                        </div>
+                        <div class="signal-card">
+                            <strong>04</strong>
+                            <span>Analyze authenticity with ML fraud detection model</span>
+                        </div>
+                        <div class="signal-card wide">
+                            <strong>Instant Report</strong>
+                            <span>Get fraud risk score, extracted details, and detailed analysis.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-grid mt-4">
+        <article class="glass-card feature-card fade-up delay-1">
+            <span class="feature-index">A</span>
+            <h3 class="h4">Smart PDF Processing</h3>
+            <p class="section-copy mb-0">Automatically extracts scholarship name, organization, amount, deadline, and eligibility criteria from PDF files.</p>
+        </article>
+        <article class="glass-card feature-card fade-up delay-2">
+            <span class="feature-index">B</span>
+            <h3 class="h4">Fraud Risk Scoring</h3>
+            <p class="section-copy mb-0">Advanced ML model analyzes text authenticity, organization legitimacy, and award amount reasonableness.</p>
+        </article>
+        <article class="glass-card feature-card fade-up delay-3">
+            <span class="feature-index">C</span>
+            <h3 class="h4">Detailed Analysis Report</h3>
+            <p class="section-copy mb-0">View extracted scholarship details, fraud risk breakdown, and recommendations in an easy-to-understand dashboard.</p>
+        </article>
+    </section>
+</div>
+{% endblock %}

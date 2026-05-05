@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Submission Details - ScholarGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-lg-8 offset-lg-2">
+            <a href="{% url 'my_submissions' %}" class="btn btn-outline-secondary btn-sm mb-3">
+                ← Back to All Submissions
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <!-- Header -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-5">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h3 class="mb-1">{{ application.get_extracted_scholarship_name }}</h3>
+                            <p class="text-muted mb-0">
+                                Submitted: {{ application.uploaded_at|date:"F d, Y - H:i" }}
+                            </p>
+                        </div>
+                        {% if application.status == 'genuine' %}
+                        <span class="badge bg-success fs-6">Genuine</span>
+                        {% elif application.status == 'suspicious' %}
+                        <span class="badge bg-warning fs-6">Suspicious</span>
+                        {% elif application.status == 'fake' %}
+                        <span class="badge bg-danger fs-6">Fraudulent</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fraud Risk Assessment -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-4">Fraud Risk Assessment</h5>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-4 text-center">
+                            <div class="mb-3">
+                                <div class="display-4 fw-bold" style="color: {% if application.fraud_score < 0.3 %}green{% elif application.fraud_score < 0.6 %}orange{% else %}red{% endif %};">
+                                    {{ fraud_score_percentage }}%
+                                </div>
+                                <p class="text-muted small">Fraud Risk</p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <small><strong>Text Authenticity</strong></small>
+                                    <small class="text-muted">{{ fraud_log.text_authenticity_score|floatformat:2 }}</small>
+                                </div>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar bg-info" style="width: {{ text_authenticity_percentage }}%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <small><strong>Organization Legitimacy</strong></small>
+                                    <small class="text-muted">{{ fraud_log.organization_legitimacy_score|floatformat:2 }}</small>
+                                </div>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar bg-info" style="width: {{ organization_legitimacy_percentage }}%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <small><strong>Award Amount Reasonableness</strong></small>
+                                    <small class="text-muted">{{ fraud_log.award_amount_reasonableness_score|floatformat:2 }}</small>
+                                </div>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar bg-info" style="width: {{ award_amount_percentage }}%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <small><strong>Data Completeness</strong></small>
+                                    <small class="text-muted">{{ fraud_log.completeness_score|floatformat:2 }}</small>
+                                </div>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar bg-info" style="width: {{ completeness_percentage }}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extracted Details -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-4">Extracted Scholarship Information</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Scholarship Name</p>
+                            <p><strong>{{ scholarship.scholarship_name|default:"Not extracted" }}</strong></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Issuing Organization</p>
+                            <p><strong>{{ scholarship.organization|default:"Not extracted" }}</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Award Amount</p>
+                            <p><strong>{{ scholarship.currency }} {{ scholarship.award_amount|default:"Not extracted" }}</strong></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Application Deadline</p>
+                            <p><strong>{{ scholarship.deadline|default:"Not extracted" }}</strong></p>
+                        </div>
+                    </div>
+
+                    {% if scholarship.minimum_grade %}
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p class="text-muted small mb-1">Minimum Grade Requirement</p>
+                            <p><strong>{{ scholarship.minimum_grade }}</strong></p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if scholarship.fields_of_study %}
+                    <div class="mb-3">
+                        <p class="text-muted small mb-2">Fields of Study</p>
+                        <div>
+                            {% for field in scholarship.fields_of_study %}
+                            <span class="badge bg-info">{{ field }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if scholarship.eligibility_criteria %}
+                    <div class="pt-3 border-top">
+                        <p class="text-muted small mb-2"><strong>Eligibility Criteria</strong></p>
+                        <ul class="small mb-0">
+                            {% for criteria in scholarship.eligibility_criteria %}
+                            <li>{{ criteria }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Raw Extracted Text -->
+            <div class="card shadow-sm border-0 mb-5">
+                <div class="card-body p-4">
+                    <h5 class="card-title mb-3">Raw Extracted Text</h5>
+                    <div class="alert alert-light p-3 small" style="max-height: 400px; overflow-y: auto; font-family: monospace;">
+                        {{ raw_text|truncatewords_html:500|default:"No text extracted" }}
+                    </div>
+                    <small class="text-muted">
+                        This is the raw text extracted from your PDF file using OCR/PDF parsing.
+                    </small>
+                </div>
+            </div>
+
+            <!-- Admin Notes (if reviewed) -->
+            {% if application.admin_notes %}
+            <div class="card shadow-sm border-0 mb-5">
+                <div class="card-body p-4 bg-light">
+                    <h5 class="card-title mb-3">Admin Review Notes</h5>
+                    <p>{{ application.admin_notes }}</p>
+                    {% if application.reviewed_by %}
+                    <small class="text-muted">
+                        Reviewed by: {{ application.reviewed_by.get_full_name|default:application.reviewed_by.username }}
+                        on {{ application.reviewed_at|date:"F d, Y" }}
+                    </small>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 mb-5">
+                <a href="{% url 'upload_scholarship' %}" class="btn btn-primary">
+                    Analyze Another Scholarship
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.progress {
+    background-color: #e9ecef;
+    border-radius: 4px;
+}
+
+.progress-bar {
+    transition: width 0.6s ease;
+}
+</style>
+{% endblock %}

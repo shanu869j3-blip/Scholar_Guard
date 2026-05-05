@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Scholarship PDF - ScholarGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-5">
+                    <h2 class="card-title mb-2">Upload Scholarship PDF</h2>
+                    <p class="text-muted mb-4">
+                        Upload a scholarship PDF document for automated fraud detection analysis.
+                        We'll extract details and assess authenticity using AI.
+                    </p>
+
+                    {% if messages %}
+                    <div class="alerts mb-4">
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data" id="uploadForm" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Organization Name -->
+                        <div class="mb-4">
+                            <label for="{{ form.organization_name.id_for_label }}" class="form-label fw-bold">
+                                University/Organization Name
+                            </label>
+                            {{ form.organization_name }}
+                            {% if form.organization_name.errors %}
+                            <div class="invalid-feedback d-block">
+                                {{ form.organization_name.errors.0 }}
+                            </div>
+                            {% endif %}
+                            <small class="d-block text-muted mt-2">
+                                The name of the university, foundation, or organization offering the scholarship.
+                            </small>
+                        </div>
+
+                        <!-- PDF File Upload -->
+                        <div class="mb-4">
+                            <label for="{{ form.scholarship_pdf.id_for_label }}" class="form-label fw-bold">
+                                Scholarship PDF File
+                            </label>
+
+                            <div class="upload-area border-2 border-dashed rounded-3 p-4 text-center bg-light" 
+                                 id="uploadArea">
+                                <svg class="mb-3" width="48" height="48" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 1a1 1 0 0 1 1 1v12a1 1 0 1 1-2 0V2a1 1 0 0 1 1-1zm2.894-1a1 1 0 0 1 1.414 0l3 3a1 1 0 0 1-1.414 1.414L10 2.414V8a1 1 0 0 1-2 0V2.414L5 4.414A1 1 0 0 1 3.586 3l3-3a1 1 0 0 1 .707-.293z"/>
+                                </svg>
+                                <p class="mb-2">
+                                    <strong>Click to browse</strong> or drag and drop your PDF file
+                                </p>
+                                <small class="text-muted">
+                                    Supported: PDF files up to 20MB
+                                </small>
+                                {{ form.scholarship_pdf }}
+                            </div>
+
+                            {% if form.scholarship_pdf.errors %}
+                            <div class="invalid-feedback d-block mt-2">
+                                {{ form.scholarship_pdf.errors.0 }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="alert alert-info mb-4" role="alert">
+                            <strong>What we analyze:</strong>
+                            <ul class="mb-0 mt-2">
+                                <li>Scholarship name and issuing organization</li>
+                                <li>Award amount and currency</li>
+                                <li>Application deadline</li>
+                                <li>Eligibility requirements</li>
+                                <li>Document authenticity and text quality</li>
+                                <li>Reasonableness of award terms</li>
+                            </ul>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <span id="submitText">Analyze Scholarship</span>
+                                <span id="spinner" class="spinner-border spinner-border-sm ms-2" role="status" 
+                                      aria-hidden="true" style="display: none;"></span>
+                            </button>
+                        </div>
+
+                        <p class="text-center text-muted small mt-3 mb-0">
+                            Processing may take 10-30 seconds. Please wait...
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Recent Submissions -->
+            <div class="mt-5 pt-4 border-top">
+                <h5 class="mb-3">My Recent Submissions</h5>
+                <div class="row">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="text-center">
+                            <div class="display-6 fw-bold text-primary">
+                                {{ user.application_set.count }}
+                            </div>
+                            <p class="text-muted small">Total Submissions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.upload-area {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+    background-color: #f0f8ff !important;
+    border-color: #0d6efd !important;
+}
+
+.upload-area input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.upload-area.dragover {
+    background-color: #e7f3ff !important;
+    border-color: #0d6efd !important;
+}
+</style>
+
+<script>
+// Drag and drop functionality
+document.getElementById('uploadForm').addEventListener('submit', function() {
+    document.getElementById('submitText').textContent = 'Processing...';
+    document.getElementById('spinner').style.display = 'inline-block';
+    document.querySelector('button[type="submit"]').disabled = true;
+});
+
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.querySelector('input[type="file"]');
+
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+});
+
+uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    fileInput.files = e.dataTransfer.files;
+});
+
+uploadArea.addEventListener('click', () => {
+    fileInput.click();
+});
+</script>
+{% endblock %}

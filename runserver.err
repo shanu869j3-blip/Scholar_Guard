@@ -1,0 +1,61 @@
+Watching for file changes with StatReloader
+[05/May/2026 12:14:35] "GET / HTTP/1.1" 200 7339
+[05/May/2026 12:14:35,767] - Broken pipe from ('127.0.0.1', 63082)
+[05/May/2026 12:14:59] "GET / HTTP/1.1" 302 0
+[05/May/2026 12:14:59] "GET /accounts/profile/ HTTP/1.1" 302 0
+[05/May/2026 12:14:59] "GET /submissions/ HTTP/1.1" 200 6393
+[05/May/2026 12:14:59] "GET /static/css/site.css HTTP/1.1" 200 15144
+Not Found: /favicon.ico
+[05/May/2026 12:14:59] "GET /favicon.ico HTTP/1.1" 404 3448
+[05/May/2026 12:15:06] "GET /upload/ HTTP/1.1" 200 9346
+[05/May/2026 12:15:46] "POST /upload/ HTTP/1.1" 200 9533
+Could not load spaCy model: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+[05/May/2026 12:16:29] "POST /upload/ HTTP/1.1" 302 0
+[05/May/2026 12:16:29] "GET /results/1/ HTTP/1.1" 200 10723
+[05/May/2026 12:17:11] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:18:17] "GET / HTTP/1.1" 302 0
+[05/May/2026 12:18:17] "GET /accounts/profile/ HTTP/1.1" 302 0
+[05/May/2026 12:18:17] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:18:23] "GET / HTTP/1.1" 302 0
+[05/May/2026 12:18:23] "GET /accounts/profile/ HTTP/1.1" 302 0
+[05/May/2026 12:18:23] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:18:28] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:18:31] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:18:32] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:18:35] "GET /upload/ HTTP/1.1" 200 9346
+[05/May/2026 12:18:41] "GET / HTTP/1.1" 302 0
+[05/May/2026 12:18:41] "GET /accounts/profile/ HTTP/1.1" 302 0
+[05/May/2026 12:18:41] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:18:49] "GET / HTTP/1.1" 302 0
+[05/May/2026 12:18:49] "GET /accounts/profile/ HTTP/1.1" 302 0
+[05/May/2026 12:18:49] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:19:09] "GET / HTTP/1.1" 302 0
+[05/May/2026 12:19:09] "GET /accounts/profile/ HTTP/1.1" 302 0
+[05/May/2026 12:19:09] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:19:14] "GET /upload/ HTTP/1.1" 200 9346
+[05/May/2026 12:19:15] "GET /submissions/ HTTP/1.1" 200 7897
+[05/May/2026 12:19:21] "GET /upload/ HTTP/1.1" 200 9346
+C:\Users\shana\Downloads\Scholarship_Fraud_detection-main\Scholarship_Fraud_detection-main\apps\core\views.py changed, reloading.
+Watching for file changes with StatReloader
+C:\Users\shana\Downloads\Scholarship_Fraud_detection-main\Scholarship_Fraud_detection-main\apps\applications\views.py changed, reloading.
+Watching for file changes with StatReloader
+[05/May/2026 12:31:19] "GET /upload/ HTTP/1.1" 302 0
+[05/May/2026 12:31:19] "GET / HTTP/1.1" 200 7339
+[05/May/2026 12:31:19] "GET /accounts/login/?next=/upload/ HTTP/1.1" 200 5323
+[05/May/2026 12:31:19,399] - Broken pipe from ('127.0.0.1', 57157)
+[05/May/2026 12:31:19,399] - Broken pipe from ('127.0.0.1', 57158)
+[05/May/2026 12:32:54] "GET / HTTP/1.1" 200 7405
+[05/May/2026 12:33:17] "GET /upload/ HTTP/1.1" 200 9346
+[05/May/2026 12:33:22] "GET /submissions/ HTTP/1.1" 200 7897
+Could not load spaCy model: [E050] Can't find model 'en_core_web_sm'. It doesn't seem to be a Python package or a valid path to a data directory.
+[05/May/2026 12:33:46] "POST /upload/ HTTP/1.1" 302 0
+[05/May/2026 12:33:46] "GET /results/2/ HTTP/1.1" 200 10526
+[05/May/2026 12:34:08] "GET /submissions/ HTTP/1.1" 200 9639
+[05/May/2026 12:34:16] "GET /results/2/ HTTP/1.1" 200 10291
+[05/May/2026 12:35:22] "GET / HTTP/1.1" 200 7405
+[05/May/2026 12:35:31] "GET /upload/ HTTP/1.1" 200 9346
+[05/May/2026 12:35:32] "GET /submissions/ HTTP/1.1" 200 9639
+[05/May/2026 12:36:21] "GET / HTTP/1.1" 200 7405
+[05/May/2026 12:36:26] "GET /upload/ HTTP/1.1" 200 9346
+[05/May/2026 12:36:31] "GET /submissions/ HTTP/1.1" 200 9639
+[05/May/2026 12:36:34] "GET /upload/ HTTP/1.1" 200 9346

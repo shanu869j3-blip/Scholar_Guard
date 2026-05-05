@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}My Submissions - ScholarGuard AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2>My Scholarship Fraud Reports</h2>
+                    <p class="text-muted">Track and review all scholarship PDFs you've analyzed</p>
+                </div>
+                <a href="{% url 'upload_scholarship' %}" class="btn btn-primary">
+                    + Upload New PDF
+                </a>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-5">
+                <div class="col-sm-6 col-lg-3 mb-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="display-6 fw-bold text-primary mb-2">{{ total_submissions }}</div>
+                            <p class="text-muted mb-0 small">Total Submissions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="display-6 fw-bold text-success mb-2">{{ genuine_count }}</div>
+                            <p class="text-muted mb-0 small">Genuine</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="display-6 fw-bold text-warning mb-2">{{ suspicious_count }}</div>
+                            <p class="text-muted mb-0 small">Suspicious</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3 mb-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="display-6 fw-bold text-danger mb-2">{{ fake_count }}</div>
+                            <p class="text-muted mb-0 small">Fraudulent</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submissions List -->
+            {% if submissions %}
+            <div class="card shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Scholarship Name</th>
+                                <th>Organization</th>
+                                <th>Status</th>
+                                <th>Fraud Risk</th>
+                                <th>Submitted</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for submission in submissions %}
+                            {% widthratio submission.fraud_score 1 100 as fraud_percent %}
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">
+                                        {{ submission.get_extracted_scholarship_name|truncatewords:3 }}
+                                    </div>
+                                    <small class="text-muted">{{ submission.uploaded_at|date:"Y-m-d H:i" }}</small>
+                                </td>
+                                <td>
+                                    {{ submission.get_extracted_organization|truncatewords:2|default:"N/A" }}
+                                </td>
+                                <td>
+                                    {% if submission.status == 'genuine' %}
+                                    <span class="badge bg-success">Genuine</span>
+                                    {% elif submission.status == 'suspicious' %}
+                                    <span class="badge bg-warning">Suspicious</span>
+                                    {% elif submission.status == 'fake' %}
+                                    <span class="badge bg-danger">Fraudulent</span>
+                                    {% elif submission.status == 'processing' %}
+                                    <span class="badge bg-info">Processing...</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">{{ submission.get_status_display }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="progress" style="width: 60px; height: 20px;">
+                                            <div class="progress-bar {% if submission.fraud_score < 0.3 %}bg-success{% elif submission.fraud_score < 0.6 %}bg-warning{% else %}bg-danger{% endif %}"
+                                                 style="width: {{ fraud_percent }}%;"></div>
+                                        </div>
+                                        <small>{{ fraud_percent }}%</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <small>{{ submission.uploaded_at|date:"M d, Y" }}</small>
+                                </td>
+                                <td>
+                                    <a href="{% url 'scholarship_results' submission.pk %}" class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center py-5">
+                    <div class="mb-3">
+                        <svg width="64" height="64" fill="currentColor" class="text-muted" viewBox="0 0 16 16">
+                            <path d="M8.5 2a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-1 0v-11a.5.5 0 0 1 .5-.5z"/>
+                            <path d="M3 2a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-1 0v-11A.5.5 0 0 1 3 2zm10 0a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-1 0v-11a.5.5 0 0 1 .5-.5zm-3 1a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-1 0v-10a.5.5 0 0 1 .5-.5z"/>
+                        </svg>
+                    </div>
+                    <h5 class="mb-2">No Submissions Yet</h5>
+                    <p class="text-muted mb-4">
+                        You haven't uploaded any scholarship PDFs yet.
+                    </p>
+                    <a href="{% url 'upload_scholarship' %}" class="btn btn-primary">
+                        Upload Your First PDF
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.progress {
+    background-color: #e9ecef;
+    border-radius: 4px;
+}
+</style>
+{% endblock %}

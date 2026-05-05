@@ -1,0 +1,49 @@
+{
+  "accuracy": 1.0,
+  "weighted_f1": 1.0,
+  "train_rows": 110,
+  "test_rows": 37,
+  "class_distribution": {
+    "genuine": 97,
+    "fake": 50
+  },
+  "confusion_matrix": [
+    [
+      24,
+      0
+    ],
+    [
+      0,
+      13
+    ]
+  ],
+  "classification_report": {
+    "fake": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 13.0
+    },
+    "genuine": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 24.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 37.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 37.0
+    }
+  },
+  "training_csv": "C:\\Users\\shana\\Downloads\\Scholarship_Fraud_detection-main\\Scholarship_Fraud_detection-main\\data\\training\\public_pdf_training_text.csv",
+  "sources_csv": "C:\\Users\\shana\\Downloads\\Scholarship_Fraud_detection-main\\Scholarship_Fraud_detection-main\\data\\public_pdfs\\downloaded_sources.csv"
+}
